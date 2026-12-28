@@ -12,6 +12,8 @@
 | **Tests** | `mvn test` — rule engine, screen-diff/cooldown and prompt logic unit-tested on simulated OCR text; CI on every push |
 | **Try it** | Windows: double-click `start-companion.bat` (portable, no admin). Any OS: `./examples/demo.sh` |
 
+![Companion panel flagging a javax import with a copy-paste jakarta fix](docs/assets/demo.svg)
+
 
 Migrating a legacy Java application (the kind that lives in banks and public
 administration for a decade) is mostly watching for the hundred small things
