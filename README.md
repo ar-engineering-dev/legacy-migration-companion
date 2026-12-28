@@ -2,6 +2,17 @@
 
 **You code, it watches and advises — no prompting needed.**
 
+## At a glance
+
+| | |
+|---|---|
+| **Problem** | Enterprise Java/Spring upgrades (Boot 2→3→4, Java 8/11→21) break in hundreds of small, silent ways: `javax`→`jakarta`, Security 6, renamed properties, EOL libraries. |
+| **Solution** | Passive pair-programming panel that watches the screen (OCR, local), applies version-aware migration rules and a local model, and offers copy-paste fixes — code never has to leave the machine or even be on disk. |
+| **Stack** | Java 21, Spring Boot 3 WebFlux, Tesseract OCR, Ollama (optional, honest rules fallback) |
+| **Tests** | `mvn test` — rule engine, screen-diff/cooldown and prompt logic unit-tested on simulated OCR text; CI on every push |
+| **Try it** | Windows: double-click `start-companion.bat` (portable, no admin). Any OS: `./examples/demo.sh` |
+
+
 Migrating a legacy Java application (the kind that lives in banks and public
 administration for a decade) is mostly watching for the hundred small things
 that break between versions: `javax` imports, a removed security adapter, a
