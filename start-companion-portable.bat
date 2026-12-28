@@ -39,6 +39,7 @@ if defined LOCALAPPDATA if exist "%~dp0.companion-tools" robocopy "%~dp0.compani
 ver >nul
 rem Downloads below are skipped when the tool/model already exists in %TOOLS_DIR%.
 set "TESSERACT_ARG="
+set "TESSERACT_OK=0"
 set "OLLAMA_OK=0"
 
 echo ============================================================
@@ -185,6 +186,7 @@ echo   or drop a portable copy into:
 echo     "%TOOLS_DIR%\tesseract\"  (tesseract.exe + tessdata)
 goto tesseract_end
 :tesseract_done
+set "TESSERACT_OK=1"
 echo   OK: Tesseract ready.
 :tesseract_end
 echo.
@@ -228,7 +230,8 @@ curl.exe -s -o nul --max-time 3 http://localhost:11434/api/version
 if not errorlevel 1 goto ollama_model
 echo   Starting the Ollama server in the background...
 if not exist "%OLLAMA_MODELS%" mkdir "%OLLAMA_MODELS%"
-start "Ollama server (portable)" /min cmd /c "set OLLAMA_MODELS=%OLLAMA_MODELS%&& "!OLLAMA_CMD!" serve"
+start "Ollama server (portable)" /min "!OLLAMA_CMD!" serve
+echo   Ollama is minimized. This window stays in charge; watch it for the next step.
 set /a OLLAMA_TRIES=0
 :ollama_wait
 timeout /t 2 /nobreak >nul
@@ -246,8 +249,9 @@ if not errorlevel 1 (
     goto ollama_end
 )
 echo   Model %MODEL% is not downloaded yet (about 1 GB, CPU).
-call :ask "Download the model now?"
-if not "!ANSWER!"=="Y" (
+echo   Press Y within 20 seconds to download it, otherwise startup continues.
+choice /c YN /t 20 /d N /m "Download the model now"
+if errorlevel 2 (
     echo   Continuing without the model: rules only.
     goto ollama_end
 )
@@ -270,7 +274,7 @@ rem ------------------------------------------------------------
 echo [6/6] Building the companion (tests skipped here for speed;
 echo       the full test suite runs in CI on GitHub)...
 pushd "!APP_DIR!"
-call "!MVN_CMD!" -q -DskipTests package
+call "!MVN_CMD!" --no-transfer-progress -DskipTests package
 if errorlevel 1 (
     popd
     echo   Build failed. Read the Maven error above: it is usually
@@ -300,15 +304,32 @@ echo  Portable reminder: delete "%TOOLS_DIR%"
 echo  and every download from this launcher is gone.
 echo ============================================================
 echo.
-rem Open the browser once the panel answers (background waiter).
-start "" /min powershell -NoProfile -Command "for($i=0;$i -lt 60;$i++){ try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 http://localhost:8090 | Out-Null; Start-Process 'http://localhost:8090'; break } catch { Start-Sleep -Seconds 2 } }"
-java -jar "!JAR!" --companion.screen.enabled=true !TESSERACT_ARG!
-set "EXIT_CODE=!ERRORLEVEL!"
+set "LOG_FILE=%~dp0companion.log"
+echo   Log: "!LOG_FILE!"
+echo   Starting Java in a visible window and testing the panel here...
+start "Legacy Migration Companion - Java log" cmd /k "java -jar ""!JAR!"" --companion.screen.enabled=true !TESSERACT_ARG! > ""!LOG_FILE!"" 2>&1"
+set /a PANEL_TRIES=0
+:panel_wait
+timeout /t 2 /nobreak >nul
+curl.exe -s -o nul --max-time 3 http://localhost:8090
+if not errorlevel 1 goto panel_ready
+set /a PANEL_TRIES+=1
+echo   Waiting for panel... !PANEL_TRIES!/30
+if !PANEL_TRIES! LSS 30 goto panel_wait
+echo   FAIL: panel did not answer. Last log lines:
+powershell -NoProfile -Command "if (Test-Path -LiteralPath '!LOG_FILE!') { Get-Content -LiteralPath '!LOG_FILE!' -Tail 30 }"
 popd
-echo.
-echo Companion stopped (exit code !EXIT_CODE!).
 pause
-exit /b !EXIT_CODE!
+exit /b 1
+:panel_ready
+echo   PASS: panel answered at http://localhost:8090
+if "!TESSERACT_OK!"=="0" echo   WARNING: Tesseract OCR missing, so screen advice will not trigger. The panel still works.
+start "" http://localhost:8090
+echo   Click Float in the browser for the always-on-top overlay.
+echo   Keep the Java log window open. Close it to stop the companion.
+popd
+pause
+exit /b 0
 
 rem ============================================================
 rem  Subroutines
