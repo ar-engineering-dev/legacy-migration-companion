@@ -1,0 +1,25 @@
+name: Sync portable launcher to root
+on:
+  push:
+    branches: [publish-legacy-portable-visible-startup]
+    paths: [".github/workflows/sync-portable-root.yml"]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: publish-legacy-portable-visible-startup
+      - run: |
+          set -euo pipefail
+          cp legacy-migration-copilot/start-companion-portable.bat start-companion-portable.bat
+          grep -q 'LegacyMigrationCompanion' start-companion-portable.bat
+          grep -q 'PASS: panel answered' start-companion-portable.bat
+          rm .github/workflows/sync-portable-root.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sincronizar portable visible en la raíz"
+          git push origin HEAD:publish-legacy-portable-visible-startup
