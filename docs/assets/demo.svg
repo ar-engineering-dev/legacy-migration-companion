@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="420" rx="16" fill="#0d1117"/>
+  <rect x="24" y="24" width="560" height="372" rx="10" fill="#161b22"/>
+  <text x="48" y="64" fill="#8b949e" font-size="15">Account.java — legacy-demo (Boot 2.7, Java 11)</text>
+  <text x="48" y="116" fill="#ff7b72" font-size="19" font-family="Consolas, monospace">import javax.persistence.Entity;</text>
+  <text x="48" y="152" fill="#c9d1d9" font-size="19" font-family="Consolas, monospace">@Entity</text>
+  <text x="48" y="188" fill="#c9d1d9" font-size="19" font-family="Consolas, monospace">public class Account { ... }</text>
+  <rect x="608" y="24" width="328" height="372" rx="10" fill="#1c2333"/>
+  <text x="632" y="64" fill="#e6edf3" font-size="17" font-weight="bold">Migration Companion</text>
+  <rect x="632" y="84" width="280" height="196" rx="8" fill="#2a1a1a"/>
+  <text x="648" y="114" fill="#ff7b72" font-size="15" font-weight="bold">BLOCKER · Jakarta namespace</text>
+  <text x="648" y="144" fill="#e6edf3" font-size="14">I see that javax import — Boot 3</text>
+  <text x="648" y="166" fill="#e6edf3" font-size="14">needs jakarta. Paste this:</text>
+  <rect x="648" y="182" width="248" height="44" rx="6" fill="#0d1117"/>
+  <text x="660" y="210" fill="#7ee787" font-size="13" font-family="Consolas, monospace">import jakarta.persistence.Entity;</text>
+  <rect x="648" y="238" width="86" height="30" rx="6" fill="#238636"/>
+  <text x="666" y="258" fill="#ffffff" font-size="14">Copy</text>
+  <text x="632" y="322" fill="#8b949e" font-size="14">Next: Spring Security 6 (2 blockers)</text>
+  <text x="632" y="350" fill="#8b949e" font-size="14">48 rules · Boot 2→3→4 · Java 8/11→21</text>
+</svg>

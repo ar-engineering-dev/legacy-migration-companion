@@ -13,7 +13,9 @@ public final class SnippetFactory {
         String trimmed = line.trim();
         return switch (ruleId) {
             case "javax-persistence", "javax-servlet", "javax-validation",
-                 "javax-annotation", "javax-transaction", "javax-jms" ->
+                 "javax-annotation", "javax-transaction", "javax-jms",
+                 "javax-ws-rs", "javax-websocket", "javax-mail",
+                 "jaxb-removed", "javax-activation" ->
                     trimmed.replace("javax.", "jakarta.");
             case "ant-matchers" -> trimmed.replace(".antMatchers(", ".requestMatchers(");
             case "authorize-requests" -> trimmed.replace(".authorizeRequests(", ".authorizeHttpRequests(");
