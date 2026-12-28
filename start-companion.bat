@@ -18,7 +18,14 @@ set "APP_NAME=legacy-migration-companion"
 set "MODEL=qwen2.5-coder:1.5b"
 set "MAVEN_VERSION=3.9.11"
 set "MAVEN_URL=https://archive.apache.org/dist/maven/maven-3/%MAVEN_VERSION%/binaries/apache-maven-%MAVEN_VERSION%-bin.zip"
+rem Reuse tools/models already downloaded: shared cache, independent of the extracted ZIP folder.
 set "TOOLS_DIR=%~dp0.companion-tools"
+if defined LOCALAPPDATA set "TOOLS_DIR=%LOCALAPPDATA%\LegacyMigrationCompanion\tools"
+if not exist "%TOOLS_DIR%" mkdir "%TOOLS_DIR%"
+rem First run after an older ZIP: copy (never overwrite) anything already downloaded next to this script.
+if defined LOCALAPPDATA if exist "%~dp0.companion-tools" robocopy "%~dp0.companion-tools" "%TOOLS_DIR%" /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP >nul
+ver >nul
+rem Downloads below are skipped when the tool/model already exists in %TOOLS_DIR%.
 set "TESSERACT_ARG="
 set "OLLAMA_OK=0"
 
