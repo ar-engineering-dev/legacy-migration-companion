@@ -3,8 +3,7 @@ on:
   push:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**']
-  pull_request:
-    paths-ignore: ['**.md', 'docs/**']
+  pull_request: {paths-ignore: ['**.md', 'docs/**']}
 permissions:
   contents: read
 concurrency:
@@ -45,4 +44,5 @@ jobs:
         with:
           name: surefire-reports
           path: target/surefire-reports/
+          if-no-files-found: ignore
           retention-days: 3
