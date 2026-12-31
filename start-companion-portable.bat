@@ -30,14 +30,7 @@ set "MAVEN_VERSION=3.9.11"
 set "MAVEN_URL=https://archive.apache.org/dist/maven/maven-3/%MAVEN_VERSION%/binaries/apache-maven-%MAVEN_VERSION%-bin.zip"
 set "JDK_URL=https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jdk/hotspot/normal/eclipse"
 set "OLLAMA_URL=https://github.com/ollama/ollama/releases/latest/download/ollama-windows-amd64.zip"
-rem Reuse tools/models already downloaded: shared cache, independent of the extracted ZIP folder.
 set "TOOLS_DIR=%~dp0.companion-tools"
-if defined LOCALAPPDATA set "TOOLS_DIR=%LOCALAPPDATA%\LegacyMigrationCompanion\tools"
-if not exist "%TOOLS_DIR%" mkdir "%TOOLS_DIR%"
-rem First run after an older ZIP: copy (never overwrite) anything already downloaded next to this script.
-if defined LOCALAPPDATA if exist "%~dp0.companion-tools" robocopy "%~dp0.companion-tools" "%TOOLS_DIR%" /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP >nul
-ver >nul
-rem Downloads below are skipped when the tool/model already exists in %TOOLS_DIR%.
 set "TESSERACT_ARG="
 set "TESSERACT_OK=0"
 set "OLLAMA_OK=0"

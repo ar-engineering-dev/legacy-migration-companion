@@ -6,3 +6,4 @@ target/
 .DS_Store
 .companion-tools/
 legacy-migration-companion/
+e2e-artifacts/
